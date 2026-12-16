@@ -1,0 +1,14 @@
+Lean (version 4.34.1, arm64-apple-darwin24.6.0, commit 5045d0056413266e57c625dcd7c365b10e377c52, Release)
+Build completed successfully (3 jobs).
+def IntersectionCounts.hits : {ι : Type} → IntersectionCounts.Rows ι → List ι → Nat :=
+fun {ι} A s => (List.filter (fun f => s.all f) A).length
+def IntersectionCounts.Agree : {ι : Type} → IntersectionCounts.Rows ι → IntersectionCounts.Rows ι → Nat → Prop :=
+fun {ι} A B k => ∀ (s : List ι), s.length ≤ k → IntersectionCounts.hits A s = IntersectionCounts.hits B s
+IntersectionCounts.lower {ι : Type} {A B : IntersectionCounts.Rows ι} {k : Nat} (h : IntersectionCounts.Agree A B k)
+  (s : List ι) (bad : IntersectionCounts.hits A s ≠ IntersectionCounts.hits B s) : 2 ^ k ≤ List.length A
+'IntersectionCounts.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+IntersectionCounts.allCounts {ι : Type} {A B : IntersectionCounts.Rows ι} {k : Nat} (h : IntersectionCounts.Agree A B k)
+  (small : List.length A < 2 ^ k) (s : List ι) : IntersectionCounts.hits A s = IntersectionCounts.hits B s
+'IntersectionCounts.allCounts' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying IntersectionCounts
+leanchecker IntersectionCounts exited successfully

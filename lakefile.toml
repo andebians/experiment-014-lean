@@ -1,0 +1,5 @@
+name = "intersectionCounts"
+defaultTargets = ["IntersectionCounts"]
+
+[[lean_lib]]
+name = "IntersectionCounts"
